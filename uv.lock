@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -164,7 +164,7 @@ name = "cffi"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+    { name = "pycparser" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/56/b1ba7935a17738ae8453301356628e8147c79dbb825bcbc73dc7401f9846/cffi-2.0.0.tar.gz", hash = "sha256:44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529", size = 523588, upload-time = "2025-09-08T23:24:04.541Z" }
 wheels = [
@@ -1491,11 +1491,9 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "commitizen" },
-    { name = "enum-tools" },
     { name = "interrogate" },
     { name = "ipykernel" },
     { name = "mypy" },
-    { name = "myst-parser" },
     { name = "nox" },
     { name = "pre-commit" },
     { name = "pytest" },
@@ -1504,14 +1502,18 @@ dev = [
     { name = "pytest-rerunfailures" },
     { name = "responses" },
     { name = "ruff" },
+    { name = "toml" },
+    { name = "types-toml" },
+    { name = "unasync" },
+]
+docs = [
+    { name = "enum-tools" },
+    { name = "myst-parser" },
     { name = "sphinx" },
     { name = "sphinx-argparse" },
     { name = "sphinx-autobuild" },
     { name = "sphinx-rtd-theme" },
     { name = "sphinx-toolbox" },
-    { name = "toml" },
-    { name = "types-toml" },
-    { name = "unasync" },
 ]
 
 [package.metadata]
@@ -1527,11 +1529,9 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "commitizen", specifier = ">=3.27.0" },
-    { name = "enum-tools", specifier = ">=0.12.0" },
     { name = "interrogate", specifier = ">=1.5.0" },
     { name = "ipykernel", specifier = ">=6.22.0" },
     { name = "mypy", specifier = ">=1.10.0" },
-    { name = "myst-parser", specifier = ">=1.0.0" },
     { name = "nox", specifier = ">=2024.4.15" },
     { name = "pre-commit", specifier = ">=3.7.1" },
     { name = "pytest", specifier = ">=8.2.2" },
@@ -1540,14 +1540,18 @@ dev = [
     { name = "pytest-rerunfailures", specifier = ">=14.0" },
     { name = "responses", specifier = ">=0.25.0" },
     { name = "ruff", specifier = ">=0.9.0" },
+    { name = "toml", specifier = ">=0.10.2" },
+    { name = "types-toml", specifier = ">=0.10.8.20240310" },
+    { name = "unasync", specifier = ">=0.6.0" },
+]
+docs = [
+    { name = "enum-tools", specifier = ">=0.12.0" },
+    { name = "myst-parser", specifier = ">=1.0.0" },
     { name = "sphinx", specifier = ">=7.3.7" },
     { name = "sphinx-argparse", specifier = ">=0.4.0" },
     { name = "sphinx-autobuild", specifier = ">=2024.4.16" },
     { name = "sphinx-rtd-theme", specifier = ">=2.0.0" },
     { name = "sphinx-toolbox", specifier = ">=3.4.0" },
-    { name = "toml", specifier = ">=0.10.2" },
-    { name = "types-toml", specifier = ">=0.10.8.20240310" },
-    { name = "unasync", specifier = ">=0.6.0" },
 ]
 
 [[package]]

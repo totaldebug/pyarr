@@ -169,15 +169,15 @@ def test_style(session: Session) -> None:
 @nox.session(reuse_venv=True)
 def serve_docs(session: Session) -> None:
     """Create local copy of docs for testing"""
-    session.run("uv", "sync", external=True)
-    session.run("uv", "run", "sphinx-autobuild", "docs", "build", external=True)
+    session.run("uv", "sync", "--group", "docs", external=True)
+    session.run("uv", "run", "--group", "docs", "sphinx-autobuild", "docs", "build", external=True)
 
 
 @nox.session(reuse_venv=True)
 def build_docs(session: Session) -> None:
     """Create local copy of docs for testing"""
-    session.run("uv", "sync", external=True)
-    session.run("uv", "run", "sphinx-build", "-b", "html", "docs", "build", external=True)
+    session.run("uv", "sync", "--group", "docs", external=True)
+    session.run("uv", "run", "--group", "docs", "sphinx-build", "-b", "html", "docs", "build", external=True)
 
 
 @nox.session(reuse_venv=True)

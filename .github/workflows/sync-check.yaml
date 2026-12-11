@@ -55,7 +55,7 @@ jobs:
           fi
 
       - name: Generate Sync API
-        run: uv run python3 scripts/generate_sync.py
+        run: uv run --no-project --with unasync python3 scripts/generate_sync.py
 
       - name: Verify parity
         id: git-check

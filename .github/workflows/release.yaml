@@ -12,6 +12,7 @@ on:
       - ".gitignore"
       - ".pre-commit-config.yaml"
       - "test_*.ipynb"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,6 +20,7 @@ permissions:
 
 jobs:
   release-please:
+    if: ${{ github.event_name != 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
@@ -32,11 +34,11 @@ jobs:
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json
 
-  # Full Release to PyPI when release-please PR is merged
+  # Full Release to PyPI when release-please PR is merged (or manually dispatched)
   publish-release:
     runs-on: ubuntu-latest
     needs: release-please
-    if: ${{ needs.release-please.outputs.release_created }}
+    if: ${{ !cancelled() && ((needs.release-please.result == 'success' && needs.release-please.outputs.release_created == 'true') || github.event_name == 'workflow_dispatch') }}
     steps:
       - uses: actions/checkout@v4
       - name: Install uv
@@ -44,9 +46,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version-file: "pyproject.toml"
+          python-version: "3.14"
       - name: Generate Sync API
-        run: uv run python3 scripts/generate_sync.py
+        run: uv run --no-project --with unasync python3 scripts/generate_sync.py
       - name: Build and Publish to PyPI
         run: |
           uv build
