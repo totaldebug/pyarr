@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.0.1](https://github.com/totaldebug/pyarr/compare/7.0.0...7.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **ci:** Decouple release workflow from Sphinx docs and align Python 3.14 ([#217](https://github.com/totaldebug/pyarr/issues/217)) ([c3d6cd2](https://github.com/totaldebug/pyarr/commit/c3d6cd2e359166ec2190794d578d52936d8d961d))
+
 ## [7.0.0](https://github.com/totaldebug/pyarr/compare/6.9.0...7.0.0) (2026-11-21)
 
 
