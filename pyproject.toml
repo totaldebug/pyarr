@@ -5,19 +5,17 @@ description = "Synchronous Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Dispatcharr
 authors = [
     { name = "Steven Marks", email = "marksie1988@users.noreply.github.com" }
 ]
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
 keywords = ["sonarr", "radarr", "readarr", "lidarr", "prowlarr", "dispatcharr", "bazarr", "api", "wrapper", "plex"]
-requires-python = ">=3.12"
+requires-python = ">=3.14.2"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Natural Language :: English",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Software Development :: Libraries :: Python Modules"
 ]
 dependencies = [
@@ -63,7 +61,7 @@ docs = [
 ]
 
 [build-system]
-requires = ["uv_build>=0.10.0,<0.11.0"]
+requires = ["uv_build>=0.10.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.pytest.ini_options]
@@ -74,7 +72,7 @@ addopts = ["-m", "not destructive"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py312"
+target-version = "py314"
 exclude = ["tests"]
 
 [tool.ruff.lint]
@@ -86,7 +84,7 @@ known-first-party = ["pyarr"]
 section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.14"
 warn_return_any = true
 warn_unused_configs = true
 mypy_path = "src"
