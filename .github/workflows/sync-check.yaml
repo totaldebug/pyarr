@@ -20,7 +20,7 @@ jobs:
     name: 🔄 Verify Sync API Integrity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Fork PRs have no branch in this repository, so head_ref cannot be checked out.
           # Use the PR merge ref for those, and keep the real branch for same-repo PRs so
@@ -32,14 +32,14 @@ jobs:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       - name: Check for manual edits in _sync
         if: github.event_name == 'pull_request'
@@ -55,7 +55,7 @@ jobs:
           fi
 
       - name: Generate Sync API
-        run: uv run python3 scripts/generate_sync.py
+        run: uv run --no-project --with unasync python3 scripts/generate_sync.py
 
       - name: Verify parity
         id: git-check

@@ -3,21 +3,18 @@ repos:
     hooks:
       - id: generate-sync
         name: Generate Synchronous API
-        entry: uv run python3 scripts/generate_sync.py
+        entry: uv run --no-project --with unasync python3 scripts/generate_sync.py
         language: system
         files: ^src/pyarr/_async/.*\.py$
         pass_filenames: false
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    # Ruff version.
-    rev: v0.9.0
+    rev: v0.16.4
     hooks:
-      # Run the linter.
-      - id: ruff
+      - id: ruff-check
         args: [--fix]
-      # Run the formatter.
       - id: ruff-format
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -25,8 +22,8 @@ repos:
       - id: check-added-large-files
         args: ['--maxkb=1000']
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.10.0
+    rev: v2.3.1
     hooks:
       - id: mypy
-        additional_dependencies: [types-requests, yarl, backoff, overrides, types-toml]
+        additional_dependencies: [types-requests, yarl, backoff, overrides, types-toml, httpx]
         args: [--show-error-codes, --ignore-missing-imports]
